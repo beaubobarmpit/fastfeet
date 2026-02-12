@@ -5,76 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CLICK SPEED WALK</title>
 
-<!-- Bootstrap -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Google Font -->
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&display=swap" rel="stylesheet">
 
 <style>
-  body {
-    font-family: 'Orbitron', sans-serif;
-    background: radial-gradient(circle at center, #0f2027, #000);
-    color: #0ff;
-    height: 100vh;
-    overflow: hidden;
-  }
+:root {
+  --main: #00ff88;
+  --alt: #00cc66;
+  --bg1: #062b1e;
+}
 
-  .glow {
-    text-shadow: 0 0 10px #0ff, 0 0 25px #0ff;
-  }
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle, var(--bg1), #000);
+  color: var(--main);
+  height: 100vh;
+  overflow: hidden;
+  
+}
 
-  .neon-box {
-    border: 3px solid #0ff;
-    box-shadow: 0 0 20px #0ff;
-    border-radius: 15px;
-    padding: 20px;
-    background: rgba(0,0,0,0.7);
-  }
+.glow {
+  text-shadow: 0 0 10px var(--main), 0 0 30px var(--alt);
+}
 
-  video {
-    width: 100%;
-    border-radius: 12px;
-    box-shadow: 0 0 30px #ff00ff;
-  }
+.neon-box {
+  border: 3px solid var(--main);
+  box-shadow: 0 0 25px var(--main);
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(0,0,0,0.75);
+}
 
-  .click-btn {
-    font-size: 2rem;
-    padding: 20px;
-    background: linear-gradient(45deg, #ff00ff, #00ffff);
-    border: none;
-    color: black;
-    box-shadow: 0 0 30px #ff00ff;
-    animation: pulse 1s infinite;
-  }
+video, img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 0 40px var(--alt);
+}
 
-  @keyframes pulse {
-    0% { box-shadow: 0 0 15px #ff00ff; }
-    50% { box-shadow: 0 0 40px #00ffff; }
-    100% { box-shadow: 0 0 15px #ff00ff; }
-  }
+/* BUTTON BASE (READABLE) */
+.click-btn {
+  font-size: 2rem;
+  padding: 20px;
+  background: linear-gradient(45deg, var(--alt), var(--main));
+  border: none;
+  color: white; /* readable text */
+  font-weight: 800; /* bold text */
+  text-shadow: 0 0 5px black, 0 0 10px black; /* glow outline for contrast */
+  box-shadow: 0 0 40px var(--main);
+  transition: color 0.2s, text-shadow 0.2s;
+}
 
-  .counter {
-    font-size: 3rem;
-  }
+.counter { font-size: 3rem; }
 
-  .bg-flash {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(0,255,255,0.05), rgba(255,0,255,0.05));
-    animation: bgMove 2s infinite alternate;
-    z-index: -1;
-  }
+#cpsImage, #finalImage { display: none; }
 
-  @keyframes bgMove {
-    from { opacity: 0.2; }
-    to { opacity: 0.5; }
-  }
+/* 🔴 INSANE MODE EFFECTS */
+
+.insane {
+  animation: redFlash 0.12s infinite;
+}
+
+@keyframes redFlash {
+  0%   { background-color: #2b0000; }
+  25%  { background-color: #5a0000; }
+  50%  { background-color: #ff0000; }
+  75%  { background-color: #990000; }
+  100% { background-color: #2b0000; }
+}
+
+/* Scanlines */
+.scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,0,0,0.08) 0px,
+    rgba(255,0,0,0.08) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Vignette */
+.vignette::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, transparent 40%, rgba(120,0,0,0.85) 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Screen shake */
+.shake {
+  animation: shake 0.15s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(0,0); }
+}
+
+/* Button glitch */
+.glitch {
+  animation: glitch 0.1s infinite;
+}
+
+@keyframes glitch {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* Button pulse ONLY in red mode */
+.pulse-red {
+  animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 20px var(--main); }
+  50% { box-shadow: 0 0 60px var(--alt); }
+  100% { box-shadow: 0 0 20px var(--main); }
+}
+
+/* Explosion */
+.explosion {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, #ff4444, #990000, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: boom 0.4s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes boom {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
 </style>
 </head>
-<body>
 
-<div class="bg-flash"></div>
+<body>
 
 <div class="container text-center d-flex flex-column justify-content-center h-100">
   <h1 class="display-4 glow mb-4">CLICK SPEED WALK</h1>
@@ -82,12 +161,12 @@
   <div class="row justify-content-center mb-4">
     <div class="col-md-6 neon-box">
       <video id="walkVideo" src="your-walking-video.mp4" loop muted></video>
+      <img id="cpsImage" src="your-image.jpg">
+      <img id="finalImage" src="your-final-image.jpg">
     </div>
   </div>
 
-  <button id="clickButton" class="btn click-btn mb-4">
-    ⚡ CLICK ⚡
-  </button>
+  <button id="clickButton" class="btn click-btn mb-4">CLICK</button>
 
   <div class="counter glow">
     CLICKS (LAST 20s): <span id="cpsDisplay">0</span>
@@ -97,33 +176,96 @@
 <script>
 const button = document.getElementById('clickButton');
 const video = document.getElementById('walkVideo');
+const img1 = document.getElementById('cpsImage');
+const img2 = document.getElementById('finalImage');
 const cpsDisplay = document.getElementById('cpsDisplay');
 
 const clickTimes = [];
 const windowSeconds = 20;
 
-button.addEventListener('click', () => {
-  clickTimes.push(Date.now());
-});
+button.addEventListener('click', () => clickTimes.push(Date.now()));
+
+function explosion() {
+  const e = document.createElement('div');
+  e.className = 'explosion';
+  e.style.left = Math.random() * window.innerWidth + 'px';
+  e.style.top = Math.random() * window.innerHeight + 'px';
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 400);
+}
 
 setInterval(() => {
   const now = Date.now();
-
-  while (clickTimes.length > 0 && now - clickTimes[0] > windowSeconds * 1000) {
+  while (clickTimes.length && now - clickTimes[0] > windowSeconds * 1000) {
     clickTimes.shift();
   }
 
   const clicks = clickTimes.length;
   cpsDisplay.textContent = clicks;
-
   const cps = clicks / windowSeconds;
 
-  if (clicks > 0) {
-    video.play();
-    video.playbackRate = Math.min(3, cps * 2);
-  } else {
+  // reset dynamic classes
+  document.body.className = "";
+  button.classList.remove('glitch', 'pulse-red');
+
+  /* 🟢 NORMAL */
+  if (clicks < 200) {
+    document.documentElement.style.setProperty('--main', '#00ff88');
+    document.documentElement.style.setProperty('--alt', '#00cc66');
+    document.documentElement.style.setProperty('--bg1', '#062b1e');
+
+    button.textContent = "CLICK";
+
+    img1.style.display = "none";
+    img2.style.display = "none";
+    video.style.display = "block";
+
+    if (clicks > 0) {
+      video.play();
+      video.playbackRate = Math.min(3, cps * 2);
+    } else {
+      video.pause();
+      video.currentTime = 0;
+    }
+  }
+
+  /* 🟡 FAST */
+  else if (clicks < 300) {
+    document.documentElement.style.setProperty('--main', '#ffee00');
+    document.documentElement.style.setProperty('--alt', '#ffb700');
+    document.documentElement.style.setProperty('--bg1', '#332a00');
+
+    button.textContent = "SLOW DOWN";
+
     video.pause();
-    video.currentTime = 0;
+    video.style.display = "none";
+    img1.style.display = "block";
+    img2.style.display = "none";
+  }
+
+  /* 🔴 INSANE */
+  else {
+    document.documentElement.style.setProperty('--main', '#ff4444');
+    document.documentElement.style.setProperty('--alt', '#ff0000');
+    document.documentElement.style.setProperty('--bg1', '#1a0000');
+
+    button.textContent = "PLEASE STOP YOURE HURTING ME";
+
+    document.body.classList.add(
+      'insane',
+      'scanlines',
+      'vignette',
+      'shake'
+    );
+
+    button.classList.add('glitch', 'pulse-red');
+
+    video.pause();
+    video.style.display = "none";
+    img1.style.display = "none";
+    img2.style.display = "block";
+
+    if (Math.random() < 0.4) explosion();
   }
 }, 100);
 </script>
